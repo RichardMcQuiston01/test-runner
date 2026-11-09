@@ -32,3 +32,43 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# ---- Go: compiled binaries ----
+/bin/
+/dist/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# ---- Go: test binaries and output ----
+*.test
+coverage.txt
+coverage.html
+
+# ---- Go: build/vendor artifacts ----
+vendor/
+/tmp/
+
+# ---- Go: workspace files (keep go.mod and go.sum tracked) ----
+go.work
+go.work.sum
+
+# ---- Go: debug / profiling ----
+*.pprof
+debug
+__debug_bin*
+
+# ---- Editor / IDE ----
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+
+# ---- OS ----
+Thumbs.db
+
+# ---- tstest output ----
+out.txt
