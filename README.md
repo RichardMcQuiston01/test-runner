@@ -29,7 +29,19 @@ It lists the test files in your `test` folder, newest first. You pick one by num
 
 ### Installation
 
-1. Build the program:
+1. Build the program. Run the build script from the repository root. In PowerShell:
+
+   ```powershell
+   .\build.ps1
+   ```
+
+   In Bash (Git Bash, Linux, or macOS):
+
+   ```bash
+   ./build.sh
+   ```
+
+   Both scripts write `dist/tstest.exe`. They always build for Windows. To build by hand, run:
 
    ```bash
    go build -o dist/tstest.exe ./src

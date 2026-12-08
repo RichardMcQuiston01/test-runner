@@ -6,6 +6,10 @@
 
 ## Unreleased
 
+### Added
+
+- `build.sh` and `build.ps1` in the repository root. Each builds `dist/tstest.exe` for Windows.
+
 ### Changed
 
 - The Go source files and `rsrc_windows_amd64.syso` moved into the `src` folder. Build with `go build -o dist/tstest.exe ./src`.
