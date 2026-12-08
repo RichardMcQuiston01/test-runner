@@ -7,13 +7,13 @@
 
 ## Table of Contents
 
-| [Overview](#overview) | [Getting Started](#getting-started) | [Options](#options) | [Environment Variables](#environment-variables) | [Buy Me a Coffee](#buy-me-a-coffee) | [License](#license) | [Copyright](#copyright) |
+| [Overview](#overview) | [Getting Started](#getting-started) | [Options](#options) | [Environment Variables](#environment-variables) | [More Information](#more-information) | [Buy Me a Coffee](#buy-me-a-coffee) | [License](#license) | [Copyright](#copyright) |
 
 ## Overview
 
 TS Test Runner (`tstest`) is a small Windows command line program. It runs one test file with Bun, npm, or Vitest. It saves everything the test prints to a text file. You can then paste that file into Claude to help debug a failing test.
 
-It lists the test files in your `test` folder, newest first. You pick one by number or by name. It can also add a "TS Test Runner" entry to the Windows right-click menu.
+It lists the test files in your `test` folder, newest first. You pick one by number or by name. It can also add a "TS Test Runner" entry to the Windows right-click menu, install a testing framework, and set environment variables for a test run.
 
 [Back to Top](#table-of-contents)
 
@@ -25,6 +25,7 @@ It lists the test files in your `test` folder, newest first. You pick one by num
 - [Bun](https://bun.sh) to use the Bun runner.
 - Node.js and npm to use the npm or Vite runners. The Vite runner runs `npx vitest`.
 - Go 1.24 or newer, only if you want to build the program yourself.
+- Python 3, only if you want to change the program icon.
 
 ### Installation
 
@@ -44,7 +45,13 @@ It lists the test files in your `test` folder, newest first. You pick one by num
 
 3. Open a new terminal. Run `tstest help` to check that it works.
 
-To remove everything, run `tstest uninstall`.
+To remove everything, run `tstest uninstall`. After you rebuild the program, run the installer again to update the installed copy.
+
+The build includes the program icon from `rsrc_windows_amd64.syso`. To change the icon, edit `assets/tstest.ico`, run the command below, and rebuild:
+
+```bash
+python tools/make_syso.py assets/tstest.ico rsrc_windows_amd64.syso
+```
 
 ### Usage
 
@@ -65,18 +72,18 @@ You can also give everything on one line:
 tstest [options] [number | filename]
 ```
 
-| Option                | Meaning                                                 |
-| --------------------- | ------------------------------------------------------- |
-| `-r`, `--runner`      | `bun` (default), `npm`, or `vite`                       |
-| `-t`, `--timeout`     | Timeout in milliseconds. Left out when you do not set it |
-| `-o`, `--out`         | Output file. The default is `out.txt`                   |
-| `--pause`             | Wait for Enter before closing. The right-click menu uses this |
-| `--install`           | Install a testing framework, then exit (see Examples)    |
-| `--no-gitignore`      | Do not add the output file to `.gitignore` on this run   |
-| `--env-file`          | Load `KEY=VALUE` lines from a `.env` file for this run   |
-| `--env`               | Set one `KEY=VALUE` for this run. Repeat for more        |
-| `--ask-env`           | Show the environment window on this run                  |
-| `--no-env`            | Ignore the environment settings on this run              |
+| Option            | Meaning                                                       |
+| ----------------- | ------------------------------------------------------------- |
+| `-r`, `--runner`  | `bun` (default), `npm`, or `vite`                             |
+| `-t`, `--timeout` | Timeout in milliseconds. Left out when you do not set it      |
+| `-o`, `--out`     | Output file. The default is `out.txt`                         |
+| `--pause`         | Wait for Enter before closing. The right-click menu uses this |
+| `--install`       | Install a testing framework, then exit (see Examples)         |
+| `--no-gitignore`  | Do not add the output file to `.gitignore` on this run        |
+| `--env-file`      | Load `KEY=VALUE` lines from a `.env` file for this run        |
+| `--env`           | Set one `KEY=VALUE` for this run. Repeat for more             |
+| `--ask-env`       | Show the environment window on this run                       |
+| `--no-env`        | Ignore the environment settings on this run                   |
 
 The program runs the test from the folder that holds `package.json`. If the project has both a `.git` folder and a `.gitignore` file, it adds the output file to `.gitignore` once. You can turn this off in Options or with `--no-gitignore`.
 
@@ -133,7 +140,7 @@ The settings are saved in `%APPDATA%\tstest\config.json`.
 
 ## Environment Variables
 
-Some tests need settings such as API keys or file paths. The program can set them for one test run. This works like running `set KEY=VALUE` in Command Prompt before the test, but the values stay inside the test process. They are not saved, printed, or written to the output file. Only the names are shown.
+Some tests need settings such as Application Programming Interface (API) keys or file paths. The program can set them for one test run. This works like running `set KEY=VALUE` in Command Prompt before the test, but the values stay inside the test process. They are not saved, printed, or written to the output file. Only the names are shown.
 
 There are three ways to give variables:
 
@@ -149,6 +156,13 @@ There are three ways to give variables:
 The right-click menu follows the Options setting.
 
 A `.env` file has one `KEY=VALUE` per line. Blank lines and lines that start with `#` are skipped. An `export ` prefix and quotes around a value are allowed. A bad line is skipped with a warning. Keep `.env` files out of Git.
+
+[Back to Top](#table-of-contents)
+
+## More Information
+
+- [Roadmap](./ROADMAP.md) lists planned features.
+- [Changelog](./CHANGELOG.md) lists what changed in each release.
 
 [Back to Top](#table-of-contents)
 
