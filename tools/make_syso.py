@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Turn assets/tstest.ico into rsrc_windows_amd64.syso so `go build` embeds the icon.
+"""Turn assets/tstest.ico into src/rsrc_windows_amd64.syso so `go build` embeds the icon.
 
 Usage (from the repository root):
-    python tools/make_syso.py assets/tstest.ico rsrc_windows_amd64.syso
+    python tools/make_syso.py assets/tstest.ico src/rsrc_windows_amd64.syso
 """
 import struct
 import sys
