@@ -2,7 +2,17 @@
 
 [Back to README](./README.md)
 
-| [1.0.0 - 2026-11-08](#100---2026-11-08) |
+| [Unreleased](#unreleased) | [1.0.0 - 2026-11-08](#100---2026-11-08) |
+
+## Unreleased
+
+### Changed
+
+- The Go source files and `rsrc_windows_amd64.syso` moved into the `src` folder. Build with `go build -o dist/tstest.exe ./src`.
+
+[Back to Top](#changelog)
+
+---
 
 ## 1.0.0 - 2026-11-08
 

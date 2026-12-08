@@ -32,7 +32,7 @@ It lists the test files in your `test` folder, newest first. You pick one by num
 1. Build the program:
 
    ```bash
-   go build -o dist/tstest.exe .
+   go build -o dist/tstest.exe ./src
    ```
 
 2. Run the installer once:
@@ -47,10 +47,10 @@ It lists the test files in your `test` folder, newest first. You pick one by num
 
 To remove everything, run `tstest uninstall`. After you rebuild the program, run the installer again to update the installed copy.
 
-The build includes the program icon from `rsrc_windows_amd64.syso`. To change the icon, edit `assets/tstest.ico`, run the command below, and rebuild:
+The build includes the program icon from `src/rsrc_windows_amd64.syso`. To change the icon, edit `assets/tstest.ico`, run the command below, and rebuild:
 
 ```bash
-python tools/make_syso.py assets/tstest.ico rsrc_windows_amd64.syso
+python tools/make_syso.py assets/tstest.ico src/rsrc_windows_amd64.syso
 ```
 
 ### Usage
